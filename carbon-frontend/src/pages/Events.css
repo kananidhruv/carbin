@@ -1,0 +1,418 @@
+/* =====================================================
+   EVENTS PAGE – COLORFUL ATMOSPHERIC BACKGROUND
+   ===================================================== */
+
+:root {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+/* ================= PAGE ================= */
+
+.events-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 32px 48px;
+    background: #070809;
+    color: #e6e6e6;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+}
+
+/* ================= BACKGROUND (COLORFUL + SLOW) ================= */
+/* Always BEHIND content */
+
+.events-page::before,
+.events-page::after {
+    content: "";
+    position: fixed;
+    inset: -40%;
+    pointer-events: none;
+    z-index: 0;
+
+    transition:
+        transform 4.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 3.8s ease;
+}
+
+/* Primary colorful glow (cyan / blue) */
+.events-page::before {
+    background: radial-gradient(1000px 1000px at var(--mouse-x) var(--mouse-y),
+            rgba(70, 160, 220, 0.35),
+            transparent 70%);
+    opacity: 0.75;
+}
+
+/* Secondary glow (purple / magenta) */
+.events-page::after {
+    background: radial-gradient(1200px 1200px at calc(var(--mouse-x) + 8%) calc(var(--mouse-y) + 6%),
+            rgba(170, 90, 210, 0.30),
+            transparent 75%);
+    opacity: 0.65;
+}
+
+/* ================= CONTENT LAYER ================= */
+
+.events-header,
+.events-grid,
+.event-card,
+form {
+    position: relative;
+    z-index: 2;
+}
+
+/* ================= HEADER ================= */
+
+.events-header {
+    margin-bottom: 32px;
+}
+
+.events-title {
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.events-subtitle {
+    font-size: 1.1rem;
+    color: #a8b0b6;
+}
+
+/* ================= GRID ================= */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 28px;
+}
+
+/* ================= CARD (REVERTED COLORFUL HOVER) ================= */
+
+.event-card {
+    background: rgba(18, 18, 18, 0.95);
+    border-radius: 14px;
+    padding: 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.6);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        0 0 70px rgba(70, 160, 220, 0.22),
+        0 0 90px rgba(170, 90, 210, 0.20);
+
+    background: rgba(22, 22, 22, 0.98);
+}
+
+/* ================= CARD HEADER ================= */
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.event-title {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/* ================= STATUS ================= */
+
+/* ================= STATUS (CIRCULAR BADGE) ================= */
+
+.event-status {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+
+    line-height: 1.1;
+}
+
+/* UPCOMING – Purple */
+.status-upcoming {
+    background: radial-gradient(circle at top left,
+            rgba(195, 140, 255, 0.9),
+            rgba(120, 70, 200, 0.9));
+    color: #ffffff;
+    box-shadow:
+        0 0 16px rgba(170, 90, 210, 0.55);
+}
+
+/* ONGOING – Blue */
+.status-ongoing {
+    background: radial-gradient(circle at top left,
+            rgba(120, 200, 255, 0.9),
+            rgba(60, 140, 210, 0.9));
+    color: #ffffff;
+    box-shadow:
+        0 0 16px rgba(70, 160, 220, 0.55);
+}
+
+/* PAST – Neutral */
+.status-past {
+    background: radial-gradient(circle at top left,
+            rgba(160, 160, 160, 0.85),
+            rgba(110, 110, 110, 0.85));
+    color: #ffffff;
+    box-shadow:
+        0 0 12px rgba(140, 140, 140, 0.45);
+}
+
+
+/* ================= META ================= */
+
+.event-meta {
+    display: flex;
+    gap: 18px;
+    font-size: 0.85rem;
+    color: #a8aeb4;
+}
+
+.event-date::before {
+    content: "Date:";
+    margin-right: 6px;
+}
+
+.event-location::before {
+    content: "Location:";
+    margin-right: 6px;
+}
+
+/* ================= FOOTER ================= */
+
+.event-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #9aa0a6;
+}
+
+/* ================= ACTIONS (COLORFUL BUTTONS RESTORED) ================= */
+
+.event-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-join,
+.btn-qr,
+.btn-manage {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Cyan actions */
+.btn-join,
+.btn-qr {
+    border: 1px solid #6bbcff;
+    color: #6bbcff;
+}
+
+.btn-join:hover,
+.btn-qr:hover {
+    background: rgba(107, 188, 255, 0.18);
+    box-shadow: 0 0 20px rgba(107, 188, 255, 0.35);
+}
+
+/* Purple manage */
+.btn-manage {
+    border: 1px solid #c38cff;
+    color: #c38cff;
+}
+
+.btn-manage:hover {
+    background: rgba(195, 140, 255, 0.18);
+    box-shadow: 0 0 22px rgba(195, 140, 255, 0.4);
+}
+
+/* ================= QR ================= */
+
+.qr-code {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.qr-code img {
+    max-width: 140px;
+}
+
+/* ================= PARTICIPANTS ================= */
+
+.participants-list {
+    margin-top: 16px;
+    padding: 12px;
+    background: #0f1012;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.participant {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.participant:last-child {
+    border-bottom: none;
+}
+
+.attended {
+    color: #9fe8ff;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .events-page {
+        padding: 20px;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= HERO SECTION ================= */
+
+.events-hero {
+    position: relative;
+    padding: 60px 48px;
+    margin-bottom: 40px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0b0d12;
+}
+
+/* Hover background layer */
+.events-hero::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    pointer-events: none;
+
+    background:
+        radial-gradient(900px 900px at 20% 30%,
+            rgba(120, 160, 255, 0.45),
+            transparent 65%),
+        radial-gradient(900px 900px at 80% 70%,
+            rgba(180, 110, 255, 0.40),
+            transparent 70%);
+}
+
+/* Activate ONLY on hover */
+.events-hero:hover::before {
+    opacity: 1;
+}
+
+.events-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.events-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.events-subtitle {
+    font-size: 1.1rem;
+    color: #b0b8c4;
+    max-width: 520px;
+    margin-bottom: 20px;
+}
+
+
+/* ================= CREATE EVENT SECTION (FINAL FIX) ================= */
+
+.create-event-section {
+    padding: 0 48px 48px;
+    margin-top: -10px; /* pulls it closer to hero without overlap */
+}
+
+/* Form container */
+.create-event-form {
+    max-width: 520px;
+    padding: 24px;
+    background: rgba(15, 15, 15, 0.98);
+    border-radius: 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Each row is forced vertical */
+.form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputs */
+.create-event-form input {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.create-event-form input::placeholder {
+    color: #9aa0a6;
+}
+
+.create-event-form input:focus {
+    border-color: #6bbcff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
