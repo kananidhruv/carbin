@@ -449,60 +449,7 @@ python manage.py runserver
 - 🌍 **Real-world impact** — Converting data into action
 - 🔒 **Production-ready security** — OAuth, JWT, ECDSA
 
----
 
-## 👥 Team
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/DeepVaishnav17">
-        <img src="https://via.placeholder.com/100" width="100px;" alt=""/>
-        <br />
-        <sub><b>Deep vaishnav - Leader</b></sub>
-      </a>
-      <br />
-      <sub>Full Stack Developer</sub>
-      <br />
-      <sub>🔧 Backend & Frontend</sub>
-    </td>
-    <td align="center">
-      <a href="https://github.com/ronakmaniya">
-        <img src="https://via.placeholder.com/100" width="100px;" alt=""/>
-        <br />
-        <sub><b>Ronak Maniya</b></sub>
-      </a>
-      <br />
-      <sub>Blockchain Developer</sub>
-      <br />
-      <sub>🪙 CarbonCoin Network</sub>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Shiv-61">
-        <img src="https://via.placeholder.com/100" width="100px;" alt=""/>
-        <br />
-        <sub><b>Shiv Gowda</b></sub>
-      </a>
-      <br />
-      <sub>ML Engineer</sub>
-      <br />
-      <sub>🤖 AQI Prediction Model</sub>
-    </td>
-    <td align="center">
-      <a href="https://github.com/patelmann2212">
-        <img src="https://via.placeholder.com/100" width="100px;" alt=""/>
-        <br />
-        <sub><b>Mann Patel</b></sub>
-      </a>
-      <br />
-      <sub>UI/UX Designer</sub>
-      <br />
-      <sub>🎨 Design & Frontend</sub>
-    </td>
-  </tr>
-</table>
-
----
 
 ## 📄 License
 
@@ -517,12 +464,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [MongoDB](https://www.mongodb.com/) for flexible data storage
 - All open-source contributors who made this possible
 
-- **GitHub Repository:** https://github.com/DeepVaishnav17/Carbin
-- **Demo Video (YouTube):** https://youtu.be/KkNYLWnSKHg
-- **Devfolio Project Submission:** https://devfolio.co/projects/reatmos-d05f
-- **DUHacks 5.0 (Attended Hackathon Page):** https://duhacks5.devfolio.co/overview?slug=duhacks5.devfolio.co
 
----
+- **Demo Video (YouTube):** https://youtu.be/KkNYLWnSKHg
+
+
+
 
 <p align="center">
   <strong>🌱 Built with passion for a cleaner planet 🌍</strong>
